@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ruta de Aprendizaje – IA & Viticultura de Precisión</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #f5f4f0;
+    color: #1a1a1a;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; }
+
+  .header { margin-bottom: 2rem; }
+  .header h1 { font-size: 22px; font-weight: 600; color: #111; }
+  .header .sub { font-size: 14px; color: #666; margin-top: 4px; }
+  .header .consultant { font-size: 13px; color: #888; margin-top: 2px; }
+
+  .progress-section { background: #fff; border: 0.5px solid #ddd; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; }
+  .progress-label { font-size: 13px; color: #666; margin-bottom: 8px; display: flex; justify-content: space-between; }
+  .progress-bar-wrap { background: #eee; border-radius: 99px; height: 8px; }
+  .progress-bar { height: 8px; border-radius: 99px; background: #3B6D11; transition: width 0.4s ease; width: 0%; }
+  .progress-count { font-weight: 500; color: #3B6D11; }
+
+  .session { background: #fff; border: 0.5px solid #ddd; border-radius: 12px; overflow: hidden; margin-bottom: 1rem; }
+  .session-header { padding: 1rem 1.25rem; display: flex; align-items: center; gap: 12px; cursor: pointer; user-select: none; }
+  .session-header:hover { background: #fafaf8; }
+  .session-num { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; flex-shrink: 0; }
+  .session-info { flex: 1; }
+  .session-info h2 { font-size: 15px; font-weight: 600; color: #111; }
+  .session-info p { font-size: 13px; color: #666; margin-top: 2px; }
+  .session-badge { font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 99px; white-space: nowrap; }
+  .chevron { font-size: 11px; color: #aaa; transition: transform 0.2s; flex-shrink: 0; }
+  .chevron.open { transform: rotate(90deg); }
+
+  .session-body { display: none; border-top: 0.5px solid #eee; }
+  .session-body.open { display: block; }
+
+  .section { padding: 1rem 1.25rem; border-bottom: 0.5px solid #f0f0f0; }
+  .section:last-child { border-bottom: none; }
+  .section-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #aaa; margin-bottom: 10px; }
+
+  .topic-item { display: flex; align-items: flex-start; gap: 10px; padding: 5px 0; }
+  .topic-item input[type=checkbox] { margin-top: 3px; flex-shrink: 0; width: 15px; height: 15px; cursor: pointer; accent-color: #3B6D11; }
+  .topic-label { font-size: 14px; color: #222; line-height: 1.5; }
+  .topic-item.done .topic-label { text-decoration: line-through; color: #aaa; }
+
+  .resource-link { display: flex; align-items: center; gap: 10px; padding: 9px 12px; background: #f9f9f7; border-radius: 8px; margin-bottom: 6px; text-decoration: none; border: 0.5px solid #e5e5e5; }
+  .resource-link:hover { background: #f0f0ec; }
+  .resource-icon { font-size: 14px; flex-shrink: 0; }
+  .resource-text { flex: 1; }
+  .resource-text span { display: block; font-size: 13px; color: #111; }
+  .resource-text small { font-size: 12px; color: #888; }
+  .resource-type { font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 99px; white-space: nowrap; flex-shrink: 0; }
+
+  .task-box { background: #FAEEDA; border: 0.5px solid #EF9F27; border-radius: 8px; padding: 12px 16px; margin-bottom: 8px; }
+  .task-box p { font-size: 14px; color: #633806; line-height: 1.65; }
+  .task-entrega { font-size: 12px; font-weight: 600; color: #854F0B; margin-top: 8px; padding-top: 8px; border-top: 0.5px solid #EF9F27; }
+
+  .note-box { background: #E1F5EE; border: 0.5px solid #5DCAA5; border-radius: 8px; padding: 10px 14px; font-size: 13px; color: #085041; line-height: 1.6; }
+  .drive-btn { display: inline-flex; align-items: center; gap: 7px; margin-top: 10px; padding: 8px 14px; background: #fff; border: 0.5px solid #ddd; border-radius: 8px; font-size: 13px; color: #185FA5; text-decoration: none; font-weight: 500; }
+  .drive-btn:hover { background: #E6F1FB; border-color: #85B7EB; }
+
+  @media (max-width: 500px) {
+    .session-header { gap: 8px; }
+    .session-badge { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <h1>Ruta de aprendizaje: IA & Viticultura de Precisión</h1>
+    <p class="sub">Ing. Agr. Ramiro Rocha</p>
+    <p class="consultant">Asesora: Guadalupe Azcárate</p>
+  </div>
+
+  <div class="progress-section">
+    <div class="progress-label">
+      <span>Progreso general</span>
+      <span class="progress-count" id="pl">0 de 0 temas completados</span>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar" id="pb"></div></div>
+  </div>
+
+  <div id="sessions"></div>
+</div>
+
+<script>
+const DRIVE_BASE = "https://drive.google.com/drive/folders/1045aGTIMU3Wptr9A9M36YouLUE_7unqZ?usp=drive_link";
+
+const SESSIONS = [
+  {
+    num: "01",
+    color: { bg: "#EEEDFE", text: "#534AB7" },
+    title: "El salto a la IA",
+    sub: "Conceptos y ecosistema Microsoft",
+    topics: [
+      "IA analítica vs. IA predictiva: diferencias y cuándo usar cada una",
+      "IA generativa en el flujo de trabajo: Copilot y modelos de lenguaje",
+      "Ecosistema Microsoft: cómo encajan Power BI, Fabric y Copilot",
+      "Configuración del entorno: descarga e instalación de Power BI Desktop",
+      "Primera conexión: importar un archivo Excel propio al programa"
+    ],
+    resources: [
+      { icon: "▶", label: "Power BI desde cero – Datademia", sub: "YouTube · 45 min · en español", type: "Video", typeColor: "#EEEDFE", typeText: "#534AB7", url: "https://www.youtube.com/@dataeduOficial" },
+      { icon: "▶", label: "Qué es Power BI y cómo funciona", sub: "Microsoft Learn · Tutorial oficial en español", type: "Oficial", typeColor: "#E1F5EE", typeText: "#0F6E56", url: "https://learn.microsoft.com/es-es/power-bi/fundamentals/service-get-started" },
+      { icon: "▶", label: "Copilot en Power BI: overview", sub: "Microsoft Learn · en español", type: "Oficial", typeColor: "#E1F5EE", typeText: "#0F6E56", url: "https://learn.microsoft.com/es-es/power-bi/create-reports/copilot-introduction" }
+    ],
+    task: "Tomá un Excel que ya usás en el trabajo (cosecha, clima, riego — lo que tengas). Abrí Power BI Desktop, importalo y explorá qué columnas reconoce. Sacá una captura del panel de campos.",
+    entrega: "Captura de pantalla del panel de campos de tu propio dataset."
+  },
+  {
+    num: "02",
+    color: { bg: "#E1F5EE", text: "#0F6E56" },
+    title: "Automatización y procesamiento",
+    sub: "IA analítica con Power Query",
+    topics: [
+      "Conectar fuentes de datos: Excel, CSV y web",
+      "Power Query: transformar y limpiar datos sucios sin código",
+      "Detección de errores: valores nulos, duplicados y formatos incorrectos",
+      "Organización de columnas: tipos de datos y renombrado automático",
+      "Actualización automática de datos: configurar refresh programado"
+    ],
+    resources: [
+      { icon: "▶", label: "Power Query desde cero – Menquis BI", sub: "YouTube · en español", type: "Video", typeColor: "#EEEDFE", typeText: "#534AB7", url: "https://www.youtube.com/@MenquisBI" },
+      { icon: "▶", label: "Limpieza de datos con Power Query", sub: "Microsoft Learn · guía paso a paso", type: "Oficial", typeColor: "#E1F5EE", typeText: "#0F6E56", url: "https://learn.microsoft.com/es-es/power-query/power-query-what-is-power-query" },
+      { icon: "▶", label: "Conexión a fuentes externas y APIs", sub: "Grow Up Data Analytics · YouTube", type: "Video", typeColor: "#EEEDFE", typeText: "#534AB7", url: "https://www.youtube.com/@GrowUpDataAnalytics" }
+    ],
+    task: "Con el Excel de la sesión 01: entrá a Power Query, detectá al menos 2 errores o columnas con formato incorrecto y corregílos. Documentá qué encontraste y qué hiciste para solucionarlo.",
+    entrega: "Captura del antes/después en Power Query + descripción breve de los cambios."
+  },
+  {
+    num: "03",
+    color: { bg: "#FAEEDA", text: "#854F0B" },
+    title: "Visión computacional e inteligencia visual",
+    sub: "NDVI, drones y tableros móviles",
+    topics: [
+      "Qué es la visión computacional y cómo la usa la IA en agricultura",
+      "Lectura de imágenes NDVI: vigor vegetativo y estrés hídrico",
+      "Cómo importar y visualizar mapas georreferenciados en Power BI",
+      "Reconocimiento de patologías y estadios fenológicos con IA",
+      "Configurar Power BI Mobile para llevar el tablero al lote"
+    ],
+    resources: [
+      { icon: "▶", label: "NDVI y agricultura de precisión explicado", sub: "YouTube · buscar 'NDVI viticultura precision'", type: "Video", typeColor: "#EEEDFE", typeText: "#534AB7", url: "https://www.youtube.com/results?search_query=NDVI+viticultura+precision" },
+      { icon: "▶", label: "Mapas y visualizaciones geoespaciales en Power BI", sub: "Microsoft Learn · mapas y shape visual", type: "Oficial", typeColor: "#E1F5EE", typeText: "#0F6E56", url: "https://learn.microsoft.com/es-es/power-bi/visuals/power-bi-map-tips-and-tricks" },
+      { icon: "▶", label: "Power BI Mobile: configuración y uso", sub: "Microsoft Learn · app móvil oficial", type: "Oficial", typeColor: "#E1F5EE", typeText: "#0F6E56", url: "https://learn.microsoft.com/es-es/power-bi/consumer/mobile/mobile-apps-for-mobile-devices" }
+    ],
+    task: "Buscá una imagen NDVI de tu zona o de un viñedo de referencia (podés usar Google Earth o Sentinel Hub, ambos gratuitos). Analizá qué zonas muestran estrés y escribí 3 conclusiones que sacarías de esa imagen si fueras a tomar una decisión de riego.",
+    entrega: "Imagen NDVI + tus 3 conclusiones en texto."
+  },
+  {
+    num: "04",
+    color: { bg: "#FAECE7", text: "#993C1D" },
+    title: "Arquitectura de agentes",
+    sub: "IA agéntica: de herramientas a asistentes",
+    topics: [
+      "Qué es la IA agéntica: diferencia entre herramienta y agente",
+      "Diseño de roles específicos: Riego, Fitopatología, Finanzas",
+      "Configurar un Custom GPT orientado a viticultura",
+      "RAG con NotebookLM: conversar con tus PDFs e historiales",
+      "Integrar un agente con Power BI para sugerir acciones"
+    ],
+    resources: [
+      { icon: "▶", label: "Qué es un agente de IA y cómo funciona", sub: "YouTube · buscar 'agentes IA explicacion'", type: "Video", typeColor: "#EEEDFE", typeText: "#534AB7", url: "https://www.youtube.com/results?search_query=agentes+ia+explicacion+espanol" },
+      { icon: "▶", label: "NotebookLM: conversar con tus documentos", sub: "Google NotebookLM · herramienta gratuita", type: "Herramienta", typeColor: "#FAEEDA", typeText: "#854F0B", url: "https://notebooklm.google.com" },
+      { icon: "▶", label: "Crear un GPT personalizado (Custom GPT)", sub: "OpenAI · guía oficial", type: "Oficial", typeColor: "#E1F5EE", typeText: "#0F6E56", url: "https://help.openai.com/en/articles/8554397-creating-a-gpt" }
+    ],
+    task: "Cargá en NotebookLM 2 o 3 documentos que usás habitualmente (reportes de cosecha, informes de riego, PDFs técnicos). Hacele 5 preguntas relacionadas con decisiones reales que enfrentás. Documentá las respuestas y evaluá si son útiles.",
+    entrega: "Captura del chat en NotebookLM + tu evaluación de las respuestas."
+  },
+  {
+    num: "05",
+    color: { bg: "#E6F1FB", text: "#185FA5" },
+    title: "Integración estratégica y escalabilidad",
+    sub: "El dashboard predictivo final",
+    topics: [
+      "Unificar datos de sensores, clima y agentes en un solo tablero",
+      "Métricas clave para viticultura: KPIs que importan a la gerencia",
+      "Traducir datos técnicos en insights para no técnicos",
+      "Storytelling con datos: cómo presentar resultados con impacto",
+      "Hoja de ruta: próximos pasos hacia Azure y automatizaciones avanzadas"
+    ],
+    resources: [
+      { icon: "▶", label: "Diseño de dashboards ejecutivos en Power BI", sub: "YouTube · buscar 'dashboard ejecutivo Power BI'", type: "Video", typeColor: "#EEEDFE", typeText: "#534AB7", url: "https://www.youtube.com/results?search_query=dashboard+ejecutivo+power+bi+espanol" },
+      { icon: "▶", label: "KPIs y métricas en Power BI", sub: "Microsoft Learn · visuales de KPI", type: "Oficial", typeColor: "#E1F5EE", typeText: "#0F6E56", url: "https://learn.microsoft.com/es-es/power-bi/visuals/power-bi-visualization-kpi" },
+      { icon: "▶", label: "Intro a Azure Data Lake para no técnicos", sub: "Microsoft Learn · qué es y cuándo usarlo", type: "Oficial", typeColor: "#E1F5EE", typeText: "#0F6E56", url: "https://learn.microsoft.com/es-es/azure/storage/blobs/data-lake-storage-introduction" }
+    ],
+    task: "Con todo lo aprendido, armá un borrador de tu dashboard final en Power BI. Debe incluir al menos: 1 gráfico de tendencia temporal, 1 KPI relevante para tu trabajo, y 1 visual de mapa o imagen. Prepará una captura como si fueras a presentársela a tu gerencia.",
+    entrega: "Captura del dashboard + párrafo explicando qué decisión tomarías con esos datos."
+  }
+];
+
+const stored = JSON.parse(localStorage.getItem('ramiro_progress') || '{}');
+
+function save() {
+  const state = {};
+  document.querySelectorAll('input[type=checkbox]').forEach(cb => {
+    state[cb.dataset.key] = cb.checked;
+  });
+  localStorage.setItem('ramiro_progress', JSON.stringify(state));
+  updateProgress();
+}
+
+function updateProgress() {
+  const all = document.querySelectorAll('input[type=checkbox]');
+  const done = [...all].filter(cb => cb.checked).length;
+  const pct = all.length ? Math.round(done / all.length * 100) : 0;
+  document.getElementById('pb').style.width = pct + '%';
+  document.getElementById('pl').textContent = done + ' de ' + all.length + ' temas completados (' + pct + '%)';
+  all.forEach(cb => {
+    cb.closest('.topic-item').classList.toggle('done', cb.checked);
+  });
+  document.querySelectorAll('.session-badge').forEach(el => {
+    const sid = el.dataset.sid;
+    const items = document.querySelectorAll(`input[data-sid="${sid}"]`);
+    const doneItems = [...items].filter(i => i.checked).length;
+    el.textContent = doneItems + '/' + items.length;
+  });
+}
+
+function toggle(sid) {
+  const body = document.getElementById('body_' + sid);
+  const chev = document.getElementById('chev_' + sid);
+  body.classList.toggle('open');
+  chev.classList.toggle('open');
+}
+
+const container = document.getElementById('sessions');
+
+SESSIONS.forEach((s, i) => {
+  const sid = i;
+  const div = document.createElement('div');
+  div.className = 'session';
+
+  const topicsHtml = s.topics.map((t, ti) => {
+    const key = `s${sid}_t${ti}`;
+    const checked = stored[key] ? 'checked' : '';
+    return `<div class="topic-item ${stored[key] ? 'done' : ''}">
+      <input type="checkbox" data-key="${key}" data-sid="${sid}" ${checked} />
+      <span class="topic-label">${t}</span>
+    </div>`;
+  }).join('');
+
+  const resourcesHtml = s.resources.map(r => `
+    <a class="resource-link" href="${r.url}" target="_blank" rel="noopener">
+      <span class="resource-icon">${r.icon}</span>
+      <span class="resource-text">
+        <span>${r.label}</span>
+        <small>${r.sub}</small>
+      </span>
+      <span class="resource-type" style="background:${r.typeColor};color:${r.typeText}">${r.type}</span>
+    </a>
+  `).join('');
+
+  div.innerHTML = `
+    <div class="session-header" onclick="toggle(${sid})">
+      <div class="session-num" style="background:${s.color.bg};color:${s.color.text}">${s.num}</div>
+      <div class="session-info">
+        <h2>${s.title}</h2>
+        <p>${s.sub}</p>
+      </div>
+      <span class="session-badge" data-sid="${sid}" style="background:${s.color.bg};color:${s.color.text}">0/${s.topics.length}</span>
+      <span class="chevron" id="chev_${sid}">▶</span>
+    </div>
+    <div class="session-body" id="body_${sid}">
+      <div class="section">
+        <p class="section-label">Temas</p>
+        ${topicsHtml}
+      </div>
+      <div class="section">
+        <p class="section-label">Recursos recomendados</p>
+        ${resourcesHtml}
+      </div>
+      <div class="section">
+        <p class="section-label">Tarea práctica</p>
+        <div class="task-box">
+          <p>${s.task}</p>
+          <p class="task-entrega">Entrega: ${s.entrega}</p>
+        </div>
+        <div class="note-box">Enviá tu entrega a Guada antes de avanzar a la siguiente sesión.</div>
+        <a class="drive-btn" href="${DRIVE_BASE}" target="_blank" rel="noopener">&#128196; Ver guías y materiales de esta sesión</a>
+      </div>
+    </div>
+  `;
+  container.appendChild(div);
+});
+
+document.addEventListener('change', e => {
+  if (e.target.type === 'checkbox') save();
+});
+
+updateProgress();
+</script>
+</body>
+</html>
